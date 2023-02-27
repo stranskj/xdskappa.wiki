@@ -13,7 +13,7 @@ The package is heavily tested in Linux, it might work at macOS. In Windows, Wind
 When Python3 is installed, recommended installation is using `pip`: 
 
 ```
-pip3 install xdskappa-0.4.0-py3-none-any.whl
+pip3 install xdskappa-0.4.1-py3-none-any.whl
 ```
 
 This is Python's packaging system, so also installs any potentially missing modules. *XDSkappa* will be installed for everybody, so you will probably need a root access (e.g. use `sudo`).
@@ -28,7 +28,7 @@ This is Python's packaging system, so also installs any potentially missing modu
 You can also install the package in userspace; e.g. you don't need root access, but nobody else in the system can use the package (unless they install it too):
 
 ```
-pip3 install --user xdskappa-0.4.0.tar.gz
+pip3 install --user xdskappa-0.4.1.tar.gz
 ```
 
 Now, *XDSkappa* is installed in `~/.local` folder. The run scripts (listed in *Available jobs*) are located in `~/.local/bin`, so we need to make it part of enviromental variable `PATH`. In `bash`:
@@ -56,7 +56,7 @@ source xdskappa/bin/activate
 
 You should see name of the activated environment in your prompt (`(xdskappa) $`). Now, we can install the `xdskappa` package the same way as before:
 ```shell
-pip3 install ./xdskappa-0.4.0-py3-none-any.whl
+pip3 install ./xdskappa-0.4.1-py3-none-any.whl
 ```
 
 To close the activated enviroment call:
