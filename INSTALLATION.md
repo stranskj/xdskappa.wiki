@@ -1,24 +1,11 @@
-# XDSkappa
-
-
-
-*XDSkappa* allows processing single crystal X-ray diffraction collected using multiaxis gonimeters with XDS. See `USAGE.md` for more details.
-
-### Available jobs
-List of the available jobs with short description is accessible using command `xdskappa`:
-* xdskappa
-* xdskappa.find
-* xdskappa.optimize
-* xdskappa.show_stat
-* xdskappa.run_xds
-
+# Installlation
 
 ## Requirements
-The package requires Python 3.6 or newer. There are no extra modules needed for installation and usage. However, `setuptools_scm` is needed from package creation from Git source.
+The package requires Python 3.6 or newer. Python dependencies should be handled automatically on installation.
 
 *XDSkappa* uses binaries from XDS package, which has to be installed separately, and uses different license. The XDS binaries (e.g. `xds_par` and `xscale_par`) have to be callable from the command line. Control files for *GNUplot* are generated for plotting various data processing statistics.
 
-The package is heavily tested in Linux, it might work at macOS. 
+The package is heavily tested in Linux, it might work at macOS. In Windows, Window subsystem for Linux  (WSL) can be used.
 
 ## Installation
 *XDSkappa* is standard Python package, therefore standard Python procedures can be used for installation. 
@@ -41,7 +28,7 @@ This is Python's packaging system, so also installs any potentially missing modu
 You can also install the package in userspace; e.g. you don't need root access, but nobody else in the system can use the package (unless they install it too):
 
 ```
-pip3 install --user xdskappa-0.3.0.tar.gz
+pip3 install --user xdskappa-0.4.0.tar.gz
 ```
 
 Now, *XDSkappa* is installed in `~/.local` folder. The run scripts (listed in *Available jobs*) are located in `~/.local/bin`, so we need to make it part of enviromental variable `PATH`. In `bash`:
@@ -54,30 +41,37 @@ You can put this command into your `~/.bashrc`, so it is applied automatically o
 
 
 ### Custom path
-The package can be also installed into a custom path. Unpack the archive:
+There are multiple ways, how to achieve this. Here, we describe virtual environments, which allows also specifying Python version and isolation from other Python packages. There are various flavours to this, further is used `venv` which is part of standard Python installation.
 
+First, we need to create the virtual environment:
+```shell
+python3 -m venv xdskappa
 ```
-tar xf atsas_mp-0.2.tar.gz
-```
+This will create a folder `xdskappa` with the virtual environment. Now we need to activate it.
 
-Now we need to set enviromental variables for installation. Assume, we are installing to `/my/path/xdskappa`. Include the path to PYTHONPATH enviromental variable:
-
-```
-export PYTHONPATH=/my/path/xdskappa:$PYTHONPATH
-```
-
-Then install *XDSkappa* using:
-
-```
-python setup.py install -d /my/path/xdskappa
+In linux (bash):
+```shell
+source xdskappa/bin/activate
 ```
 
-At last, we need to set `PATH` to the run scripts:
-
+You should see name of the activated environment in your prompt (`(xdskappa) $`). Now, we can install the `xdskappa` package the same way as before:
+```shell
+pip3 install ./xdskappa-0.4.0-py3-none-any.whl
 ```
-export PATH=/my/path/xdskappa
+
+To close the activated enviroment call:
+```shell
+deactivate
 ```
 
-Now, you might want to put earlier `PATH` and `PYTHONPATH` modifications in to your `~/.bashrc`, so it is loaded automatically on log in. Or you can handle it with Enviromental Modules (see below)
+Now to start using selected version of `xdskappa` by activating its environment again. Alternatively, you can point your `PATH` to `xdskappa/bin`.
 
+### Enviromental Module
+An example module file is provided in file `modulefile-sample`. The example file expects both XDS and Python handled by the Modules too. If any of those is not loaded, the newest version is loaded. However, if a different version of XDS or Python is loaded before loading *XDSkappa*, that one is used and stays loaded after *XDSkappa* unloading.
+
+To install:
+1. Install *XDSkappa* to custom path using [Virtual enviroment](Custom path)
+2. Download the [example module file]()
+3. Edit the file appropriately. Mainly you want to adjust content of `prefix` variable to the location of the virtual environment.
+4. Place in `~/.local/share/Module`
 

@@ -1,4 +1,5 @@
-# xdskappa 
+# Usage 
+
 ## Introduction
 _xdskappa_ is a programme designed to simplify processing X-ray diffraction data collected on diffractometers with 4-circle goniometers using _XDS_. The software was primarily designed for D8 Venture in CMS, IBT but it is know to work also with ither D8 Venture systems. Data collected in-situ (using ISXstage) can be also processed.
 
@@ -20,15 +21,15 @@ The plugin for conversion is sold separately by Bruker, so it is highly advised 
 Do not use long file names due to problems with long path names (see *Important notes*).
 
 ### Other conversion tools
-There are other tools to convert the dat from `sfrm` to `cbf`, namely `sfrmtools` and `adxv`. However, these tools  produces CMF files with incomplete headers, therefore they cannot be used for processing with XDSkappa.
+There are other tools to convert the dat from `sfrm` to `cbf`, namely `sfrmtools` and `adxv`. However, these tools  produces CBF files with incomplete headers, therefore they cannot be used for processing with XDSkappa.
 
-## Usage 
+## Running XDSkappa 
 ### Basic usage
-The most basic usage is to supply only folder(s) with collected data:
+The most basic usage is to provide only folder(s) with collected data:
 ```
 xdskappa foo1
 ```
-The commmand will find datasets in folder `foo1`, creates `XDS.INP` files with account to actual geometry and runs basic data processing and scaling using XDS and XSCALE.
+The commmand will find datasets in folder `foo1`, and for each dataset creates `XDS.INP` files with correct geometry description and runs default data processing and scaling using XDS and XSCALE.
 
 *Note*: This behaviour is different form other XDS related tools, where filename template is given.
 
@@ -41,7 +42,8 @@ The programme will find datasets in given folders, generates `XDS.INP` from file
   - **Subfolders with processed datasets**: for each found dataset one subfolder is made. The name of the subfolder is composed from a number, path to data (where "/" is replaced to "_") and file name (before number series). In the example these subfolders are created: `1_foo_foo_01`, `2_foo_foo_02`, `3_bar_bar_01` and `4_bar_bar_02`. Each subfolder consists of input file `XDS.INP` and _XDS_ processing results.
   - **datasets.list**: a file which lists all found datasets. Each row consists of name of the datasets and name template as used by _XDS_. You can modify this file to specify which datasets you want to use with _xdskappa_. A `#` is accepted as a comment.
   - **scale**: folder with input file `XSCALE.INP` and outputs of scaling. Scaled, unmerged data are stored in `scale/scaled.HKL`
-  - **xdskappa.log**: Log file
+  - **xdskappa.log**: Log file describing the *XDSkappa* run. The file is only extended with subsequent *XDSkappa* runs, so it contains whole working history in the folder.
+  - **xdskappa.debug.log**: Log file with extended technical error description. Please, send this file to developers, if a bug is encountered. This file is overwritten with each run of *XDSkappa*.
 
 There are no limitations on geometry when collecting data.
 
@@ -63,19 +65,19 @@ More detailed description of programme arguments:
 
 ## Important notes 
   * **Path names**: you can use relative or absolute path names to folders with frames. Some Linux shells will expand `~` and `..` to absolute path before passing it to programme, which can cause problems with too long path names. _Example:_ `ln -s /some/very/long/path/which/has/to/be/truncated/for/XDS linkname` will create a symbolink link (shortcut) with name `linkname`. Works for both files and folders.
-  * **Path name lenghts**: _XDS_ limits length path name to about 40 characters. Use symbolic links to overcome the problem.
+  * **Path name lengths**: _XDS_ limits length path name to about 40 characters. Use symbolic links to overcome the problem.
   * **Hierarchy of parameters**: Parameters to XDS.INP are placed with increasing priority: generated based on frame headers, supplied via file (`-P`), supplied vie command line (`-p`). _Example:_Parameter `JOB=` has default value `XYCORR INIT COLSPOT IDXREF DEFPIX INTEGRATE CORRECT`. That can be overwritten by `JOB= DEFPIX INTEGRATE CORRECT` present in file `XDSKAPPA.INP` and running `xdskappa data -P`. All of that can be overwritten by running `xdskappa data -P -p JOB= CORRECT`.
   * **Scaling graphs**: Since Jan 2017, data for graphs plotting are always generated. To see them run: `gnuplot -p gnuplot.plt`. The parameter `-g` is irrelevant now.
 
 ## *XDSkappa* tools
-Some of the *XDSkappa* steps are also available in separate tools. This allows more detailed data processing, and also processing of data from different sources, where processing multiple very similar datasets is needed (fragment screening, multicrystal data from synchrotrons, etc.). This is initial set, other tools will come in later versions.
+Some *XDSkappa* steps are also available in separate tools. This allows more detailed data processing, and also processing of data from different sources, where processing multiple very similar datasets is needed (fragment screening, multicrystal data from synchrotrons, etc.). This is initial set, other tools will come in later versions.
 
 Each tool has its set of command line parameters, use `-h` for detailed help.
 
 ### xdskappa.run_xds
-This tool runs *XDS* at multiple datasets. The datasets definition in `dataset.list`, the folder structure and starting `XDS.INP` for each dataset. The tool can modify `XDS.INP` in similar fashion as the core `xdskappa`.
+This tool runs *XDS* at multiple datasets. The datasets' definition in `dataset.list`, the folder structure and starting `XDS.INP` for each dataset. The tool can modify `XDS.INP` in similar fashion as the core `xdskappa`.
 
-Appart other multidataset cases, for standard 4-circle data collection the tool can be useful, when some datasets needs special care with dataset-specific commands in `XDS.INP`, for example `EXCLUDE_DATA_RANGE=`, ice rings showing during the data collection, etc.
+Apart other multidataset cases, for standard 4-circle data collection the tool can be useful, when some datasets needs special care with dataset-specific commands in `XDS.INP`, for example `EXCLUDE_DATA_RANGE=`, ice rings showing during the data collection, etc.
 
 The most important difference from the core `xdskappa` is that the input files are _not_ generated automaticaly; in the core, the `XDS.INP` is generated from scratch with every run.
 
