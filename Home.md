@@ -7,3 +7,11 @@ Welcome to the xdskappa wiki!
 
 * [Installation](INSTALLATION)
 * [Usage](USAGE)
+
+## Available jobs
+List of the available jobs with short description is accessible using command `xdskappa`:
+* xdskappa
+* xdskappa.find
+* xdskappa.optimize
+* xdskappa.show_stat
+* xdskappa.run_xds
