@@ -23,12 +23,15 @@ This is Python's packaging system, so also installs any potentially missing modu
 
 *Note 2:* In some systems, the `3`-suffix might not be needed. You can make sure of version being used by `python --version` or `pip --version`.
 
+### Installation from Zenodo
+If you downloaded the code from Zenodo, you don't have correct Git repository and software version cannot be automaticaly determined. To define the version manually, you need to set enviroment variable `SETUPTOOLS_SCM_PRETEND_VERSION`.
+
 ### Installation without root access
 
 You can also install the package in userspace; e.g. you don't need root access, but nobody else in the system can use the package (unless they install it too):
 
 ```
-pip3 install --user xdskappa-0.5.0.tar.gz
+pip3 install --user xdskappa-0.5.0-py3-none-any.whl
 ```
 
 Now, *XDSkappa* is installed in `~/.local` folder. The run scripts (listed in *Available jobs*) are located in `~/.local/bin`, so we need to make it part of enviromental variable `PATH`. In `bash`:
