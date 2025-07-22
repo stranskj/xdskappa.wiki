@@ -13,7 +13,7 @@ The package is heavily tested in Linux, it might work at macOS. In Windows, Wind
 When Python3 is installed, recommended installation is using `pip`: 
 
 ```
-pip3 install xdskappa-0.6.0-py3-none-any.whl
+pip3 install xdskappa-0.6.1-py3-none-any.whl
 ```
 
 This is Python's packaging system, so also installs any potentially missing modules. *XDSkappa* will be installed for everybody, so you will probably need a root access (e.g. use `sudo`).
@@ -31,7 +31,7 @@ If you downloaded the code from Zenodo, you don't have correct Git repository an
 You can also install the package in userspace; e.g. you don't need root access, but nobody else in the system can use the package (unless they install it too):
 
 ```
-pip3 install --user xdskappa-0.6.0-py3-none-any.whl
+pip3 install --user xdskappa-0.6.1-py3-none-any.whl
 ```
 
 Now, *XDSkappa* is installed in `~/.local` folder. The run scripts (listed in *Available jobs*) are located in `~/.local/bin`, so we need to make it part of enviromental variable `PATH`. In `bash`:
@@ -59,7 +59,7 @@ source xdskappa/bin/activate
 
 You should see name of the activated environment in your prompt (`(xdskappa) $`). Now, we can install the `xdskappa` package the same way as before:
 ```shell
-pip3 install ./xdskappa-0.6.0-py3-none-any.whl
+pip3 install ./xdskappa-0.6.1-py3-none-any.whl
 ```
 
 To close the activated environment call:
@@ -67,7 +67,7 @@ To close the activated environment call:
 deactivate
 ```
 
-Now to start using selected version of `xdskappa` by activating its environment again. Alternatively, you can point your `PATH` to `xdskappa/bin`.
+Now to start using of the selected version of `xdskappa` by activating its environment again. Alternatively, you can point your `PATH` to `xdskappa/bin`.
 
 ### Enviromental Module
 An example module file is provided in file `modulefile-sample`. The example file expects both XDS and Python handled by the Modules too. If any of those is not loaded, the newest version is loaded. However, if a different version of XDS or Python is loaded before loading *XDSkappa*, that one is used and stays loaded after *XDSkappa* unloading.
